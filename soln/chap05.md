@@ -383,7 +383,11 @@ For a simple set of rules, the behavior is more interesting than you might expec
 
 The operation in the previous section — selecting elements from an array and adding them up — is an example of an operation that is so useful, in so many domains, that it has a name: **cross-correlation**. And NumPy provides a function, called `correlate`, that computes it. In this section I'll show how we can use NumPy to write a simpler, faster version of `step`.
 
-The NumPy `correlate` function takes an array, $a$, and a "window", $w$, with length $N$ and computes a new array, $c$, where element `k` is the following summation: $$c_k = \sum_{n=0}^{N-1} a_{n+k} \cdot w_n$$ We can write this operation in Python like this:
+The NumPy `correlate` function takes an array, $a$, and a "window", $w$, with length $N$ and computes a new array, $c$, where element `k` is the following summation:
+
+$$c_k = \sum_{n=0}^{N-1} a_{n+k} \cdot w_n$$
+
+We can write this operation in Python like this:
 
 ```python
 def c_k(a, w, k):

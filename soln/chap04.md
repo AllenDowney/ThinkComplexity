@@ -371,9 +371,17 @@ decorate(xlim=[35, 55],
 savefig('figs/chap04-2')
 ```
 
-Under this transformation, the data fall approximately on a straight line, which suggests that there is a **power law** relationship between the largest values in the distribution and their probabilities. Mathematically, a distribution obeys a power law if $$\mathrm{PMF}(k) \sim k^{-\alpha}$$ where $\mathrm{PMF}(k)$ is the fraction of nodes with degree $k$, $\alpha$ is a parameter, and the symbol $\sim$ indicates that the PMF is asymptotic to $k^{-\alpha}$ as $k$ increases.
+Under this transformation, the data fall approximately on a straight line, which suggests that there is a **power law** relationship between the largest values in the distribution and their probabilities. Mathematically, a distribution obeys a power law if
 
-If we take the log of both sides, we get $$\log \mathrm{PMF}(k) \sim -\alpha \log k$$ So if a distribution follows a power law and we plot $\mathrm{PMF}(k)$ versus $k$ on a log-log scale, we expect a straight line with slope $-\alpha$, at least for large values of $k$.
+$$\mathrm{PMF}(k) \sim k^{-\alpha}$$
+
+where $\mathrm{PMF}(k)$ is the fraction of nodes with degree $k$, $\alpha$ is a parameter, and the symbol $\sim$ indicates that the PMF is asymptotic to $k^{-\alpha}$ as $k$ increases.
+
+If we take the log of both sides, we get
+
+$$\log \mathrm{PMF}(k) \sim -\alpha \log k$$
+
+So if a distribution follows a power law and we plot $\mathrm{PMF}(k)$ versus $k$ on a log-log scale, we expect a straight line with slope $-\alpha$, at least for large values of $k$.
 
 The log-log scale doesn't help the WS graph.
 
@@ -651,9 +659,21 @@ Clearly the CDF for the WS model is very different from the CDF from the data. T
 
 In the tail of the distribution (values greater than 100) it looks like the BA model matches the dataset well enough, but it is hard to see. We can get a clearer view with one other view of the data: plotting the complementary CDF on a log-log scale.
 
-The **complementary CDF** (CCDF) is defined $$\mathrm{CCDF}(x) \equiv 1 - \mathrm{CDF}(x)$$ This definition is useful because if the PMF follows a power law, the CCDF also follows a power law: $$\mathrm{CCDF}(x) \sim \left( \frac{x}{x_m} \right)^{-\alpha}$$ where $x_m$ is the minimum possible value and $\alpha$ is a parameter that determines the shape of the distribution.
+The **complementary CDF** (CCDF) is defined
 
-Taking the log of both sides yields: $$\log \mathrm{CCDF}(x) \sim -\alpha (\log x - \log x_m)$$ So if the distribution obeys a power law, we expect the CCDF on a log-log scale to be a straight line with slope $-\alpha$.
+$$\mathrm{CCDF}(x) \equiv 1 - \mathrm{CDF}(x)$$
+
+This definition is useful because if the PMF follows a power law, the CCDF also follows a power law:
+
+$$\mathrm{CCDF}(x) \sim \left( \frac{x}{x_m} \right)^{-(\alpha-1)}$$
+
+where $x_m$ is the minimum possible value and $\alpha$ is a parameter that determines the shape of the distribution.
+
+Taking the log of both sides yields:
+
+$$\log \mathrm{CCDF}(x) \sim -(\alpha-1) (\log x - \log x_m)$$
+
+So if the distribution obeys a power law, we expect the CCDF on a log-log scale to be a straight line with slope $-(\alpha-1)$.
 
 The following figure shows the CCDF of degree for the Facebook data, along with the WS model (left) and the BA model (right), on a log-log scale.
 
