@@ -464,7 +464,7 @@ document.write(`
 <p>I’ll use data from the Stanford Network Analysis Project (SNAP), which shares large datasets from online social networks and other sources. Specifically, I’ll use their Facebook data (from J. McAuley and J. Leskovec, “Learning to Discover Social Circles in Ego Networks”, NIPS, 2012), which includes 4039 users and 88,234 friend relationships among them. It is available from the SNAP website at <a class="reference external" href="https://thinkcomplex.com/snap">https://thinkcomplex.com/snap</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;https://snap.stanford.edu/data/facebook_combined.txt.gz&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;https://github.com/AllenDowney/ThinkComplexity/raw/v3/data/facebook_combined.txt.gz&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -951,8 +951,14 @@ document.write(`
 <img alt="_images/e2fff612acef9b1022314b6e2a0654c0a207c425b4c2c900367cb10405c597bb.png" src="_images/e2fff612acef9b1022314b6e2a0654c0a207c425b4c2c900367cb10405c597bb.png" />
 </div>
 </div>
-<p>Under this transformation, the data fall approximately on a straight line, which suggests that there is a <strong>power law</strong> relationship between the largest values in the distribution and their probabilities. Mathematically, a distribution obeys a power law if $<span class="math notranslate nohighlight">\(\mathrm{PMF}(k) \sim k^{-\alpha}\)</span><span class="math notranslate nohighlight">\( where \)</span>\mathrm{PMF}(k)<span class="math notranslate nohighlight">\( is the fraction of nodes with degree \)</span>k<span class="math notranslate nohighlight">\(, \)</span>\alpha<span class="math notranslate nohighlight">\( is a parameter, and the symbol \)</span>\sim<span class="math notranslate nohighlight">\( indicates that the PMF is asymptotic to \)</span>k^{-\alpha}<span class="math notranslate nohighlight">\( as \)</span>k$ increases.</p>
-<p>If we take the log of both sides, we get $<span class="math notranslate nohighlight">\(\log \mathrm{PMF}(k) \sim -\alpha \log k\)</span><span class="math notranslate nohighlight">\( So if a distribution follows a power law and we plot \)</span>\mathrm{PMF}(k)<span class="math notranslate nohighlight">\( versus \)</span>k<span class="math notranslate nohighlight">\( on a log-log scale, we expect a straight line with slope \)</span>-\alpha<span class="math notranslate nohighlight">\(, at least for large values of \)</span>k$.</p>
+<p>Under this transformation, the data fall approximately on a straight line, which suggests that there is a <strong>power law</strong> relationship between the largest values in the distribution and their probabilities. Mathematically, a distribution obeys a power law if</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{PMF}(k) \sim k^{-\alpha}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathrm{PMF}(k)\)</span> is the fraction of nodes with degree <span class="math notranslate nohighlight">\(k\)</span>, <span class="math notranslate nohighlight">\(\alpha\)</span> is a parameter, and the symbol <span class="math notranslate nohighlight">\(\sim\)</span> indicates that the PMF is asymptotic to <span class="math notranslate nohighlight">\(k^{-\alpha}\)</span> as <span class="math notranslate nohighlight">\(k\)</span> increases.</p>
+<p>If we take the log of both sides, we get</p>
+<div class="math notranslate nohighlight">
+\[\log \mathrm{PMF}(k) \sim -\alpha \log k\]</div>
+<p>So if a distribution follows a power law and we plot <span class="math notranslate nohighlight">\(\mathrm{PMF}(k)\)</span> versus <span class="math notranslate nohighlight">\(k\)</span> on a log-log scale, we expect a straight line with slope <span class="math notranslate nohighlight">\(-\alpha\)</span>, at least for large values of <span class="math notranslate nohighlight">\(k\)</span>.</p>
 <p>The log-log scale doesn’t help the WS graph.</p>
 <p>All power law distributions are heavy-tailed, but there are other heavy-tailed distributions that don’t follow a power law. We will see more examples soon.</p>
 <p>But first, we have a problem: the WS model has the high clustering and low path length we see in the data, but the degree distribution doesn’t resemble the data at all. This discrepancy is the motivation for our next topic, the Barabási-Albert model.</p>
@@ -1339,8 +1345,17 @@ document.write(`
 </div>
 <p>Clearly the CDF for the WS model is very different from the CDF from the data. The BA model is better, but still not very good, especially for small values.</p>
 <p>In the tail of the distribution (values greater than 100) it looks like the BA model matches the dataset well enough, but it is hard to see. We can get a clearer view with one other view of the data: plotting the complementary CDF on a log-log scale.</p>
-<p>The <strong>complementary CDF</strong> (CCDF) is defined $<span class="math notranslate nohighlight">\(\mathrm{CCDF}(x) \equiv 1 - \mathrm{CDF}(x)\)</span><span class="math notranslate nohighlight">\( This definition is useful because if the PMF follows a power law, the CCDF also follows a power law: \)</span><span class="math notranslate nohighlight">\(\mathrm{CCDF}(x) \sim \left( \frac{x}{x_m} \right)^{-\alpha}\)</span><span class="math notranslate nohighlight">\( where \)</span>x_m<span class="math notranslate nohighlight">\( is the minimum possible value and \)</span>\alpha$ is a parameter that determines the shape of the distribution.</p>
-<p>Taking the log of both sides yields: $<span class="math notranslate nohighlight">\(\log \mathrm{CCDF}(x) \sim -\alpha (\log x - \log x_m)\)</span><span class="math notranslate nohighlight">\( So if the distribution obeys a power law, we expect the CCDF on a log-log scale to be a straight line with slope \)</span>-\alpha$.</p>
+<p>The <strong>complementary CDF</strong> (CCDF) is defined</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{CCDF}(x) \equiv 1 - \mathrm{CDF}(x)\]</div>
+<p>This definition is useful because if the PMF follows a power law, the CCDF also follows a power law:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{CCDF}(x) \sim \left( \frac{x}{x_m} \right)^{-(\alpha-1)}\]</div>
+<p>where <span class="math notranslate nohighlight">\(x_m\)</span> is the minimum possible value and <span class="math notranslate nohighlight">\(\alpha\)</span> is a parameter that determines the shape of the distribution.</p>
+<p>Taking the log of both sides yields:</p>
+<div class="math notranslate nohighlight">
+\[\log \mathrm{CCDF}(x) \sim -(\alpha-1) (\log x - \log x_m)\]</div>
+<p>So if the distribution obeys a power law, we expect the CCDF on a log-log scale to be a straight line with slope <span class="math notranslate nohighlight">\(-(\alpha-1)\)</span>.</p>
 <p>The following figure shows the CCDF of degree for the Facebook data, along with the WS model (left) and the BA model (right), on a log-log scale.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">

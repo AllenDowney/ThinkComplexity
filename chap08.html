@@ -1095,8 +1095,17 @@ Wall time: 19.2 s
 <p><strong>Power spectrum:</strong> Any signal can be decomposed into a set of frequency components with different levels of <strong>power</strong>, which is related to amplitude or volume. The <strong>power spectrum</strong> of a signal is a function that shows the power of each frequency component.</p>
 <p><strong>Noise:</strong> In common use, <strong>noise</strong> is usually an unwanted sound, but in the context of signal processing, it is a signal that contains many frequency components.</p>
 <p>There are many kinds of noise. For example, “white noise” is a signal that has components with equal power over a wide range of frequencies.</p>
-<p>Other kinds of noise have different relationships between frequency and power. In “red noise”, the power at frequency <span class="math notranslate nohighlight">\(f\)</span> is <span class="math notranslate nohighlight">\(1/f^2\)</span>, which we can write like this: $<span class="math notranslate nohighlight">\(P(f) = 1/f^2\)</span><span class="math notranslate nohighlight">\( We can generalize this equation by replacing the exponent \)</span>2<span class="math notranslate nohighlight">\( with a parameter \)</span>\beta<span class="math notranslate nohighlight">\(: \)</span><span class="math notranslate nohighlight">\(P(f) = 1/f^\beta\)</span><span class="math notranslate nohighlight">\( When \)</span>\beta=0<span class="math notranslate nohighlight">\(, this equation describes white noise; when \)</span>\beta=2<span class="math notranslate nohighlight">\( it describes red noise. When the parameter is near 1, the result is called \)</span>1/f$ noise. More generally, noise with any value between 0 and 2 is called “pink”, because it’s between white and red.</p>
-<p>We can use this relationship to derive a test for pink noise. Taking the log of both sides yields $<span class="math notranslate nohighlight">\(\log P(f) = -\beta \log f\)</span><span class="math notranslate nohighlight">\( So if we plot \)</span>P(f)<span class="math notranslate nohighlight">\( versus \)</span>f<span class="math notranslate nohighlight">\( on a log-log scale, we expect a straight line with slope \)</span>-\beta$.</p>
+<p>Other kinds of noise have different relationships between frequency and power. In “red noise”, the power at frequency <span class="math notranslate nohighlight">\(f\)</span> is <span class="math notranslate nohighlight">\(1/f^2\)</span>, which we can write like this:</p>
+<div class="math notranslate nohighlight">
+\[P(f) = 1/f^2\]</div>
+<p>We can generalize this equation by replacing the exponent <span class="math notranslate nohighlight">\(2\)</span> with a parameter <span class="math notranslate nohighlight">\(\beta\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[P(f) = 1/f^\beta\]</div>
+<p>When <span class="math notranslate nohighlight">\(\beta=0\)</span>, this equation describes white noise; when <span class="math notranslate nohighlight">\(\beta=2\)</span> it describes red noise. When the parameter is near 1, the result is called <span class="math notranslate nohighlight">\(1/f\)</span> noise. More generally, noise with any value between 0 and 2 is called “pink”, because it’s between white and red.</p>
+<p>We can use this relationship to derive a test for pink noise. Taking the log of both sides yields</p>
+<div class="math notranslate nohighlight">
+\[\log P(f) = -\beta \log f\]</div>
+<p>So if we plot <span class="math notranslate nohighlight">\(P(f)\)</span> versus <span class="math notranslate nohighlight">\(f\)</span> on a log-log scale, we expect a straight line with slope <span class="math notranslate nohighlight">\(-\beta\)</span>.</p>
 <p>What does this have to do with the sand pile model? Suppose that every time a cell topples, it makes a sound. If we record a sand pile model while it’s running, what would it sound like? In the next section, we’ll simulate the sound of the sand pile model and see if it is pink noise.</p>
 </section>
 <section id="the-sound-of-sand">
@@ -1156,7 +1165,7 @@ Wall time: 19.2 s
 </div>
 </div>
 <p>For frequencies between 10 and 1000 (in arbitrary units), the spectrum falls on a straight line, which is what we expect for pink or red noise.</p>
-<p>The gray line in the figure has slope <span class="math notranslate nohighlight">\(-1.58\)</span>, which indicates that $<span class="math notranslate nohighlight">\(\log P(f) \sim -\beta \log f\)</span><span class="math notranslate nohighlight">\( with parameter \)</span>\beta=1.58$, which is the same parameter reported by Bak, Tang, and Wiesenfeld. This result confirms that the sand pile model generates pink noise.</p>
+<p>The gray line in the figure has slope <span class="math notranslate nohighlight">\(-1.58\)</span>, which indicates that <span class="math notranslate nohighlight">\(\log P(f) \sim -\beta \log f\)</span> with parameter <span class="math notranslate nohighlight">\(\beta=1.58\)</span>, which is the same parameter reported by Bak, Tang, and Wiesenfeld. This result confirms that the sand pile model generates pink noise.</p>
 <p><strong>Exercise:</strong>  Choose a different value of <code class="docutils literal notranslate"><span class="pre">nperseg</span></code> and run this analysis again.  What are the pros and cons of larger segment lengths?  Modify the code to run the model longer and see if you can get a less noisy estimate of the spectrum.</p>
 </section>
 <section id="reductionism-and-holism">
